@@ -435,7 +435,6 @@ Show git log --oneline or the commits page on GitHub. The history is real: nothi
 
 ## Thank you {background-color="#1E3A5F" background-image="img/section-bg.svg" background-size="cover"}
 
-**Live site:** ludovicapinto.github.io/ludovicapinto.github.io-refactory-CasaMia  
+**Live site:** https://ludovicapinto.github.io/CasaMia-new/
 
-**Repository:** github.com/ludovicapinto/ludovicapinto.github.io-refactory-CasaMia
-
+**Repository:** github.com/ludovicapinto/CasaMia-new
