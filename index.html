@@ -16,6 +16,7 @@
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
+  
       <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Main">
       <div class="container">
@@ -45,7 +46,7 @@
     </nav>
   </header>
 
-    <main>
+    <main id="main"> 
     <section class="hero">
       <div class="container">
         <div class="row align-items-center g-5">
@@ -343,19 +344,21 @@
             </ul>
 
             <a class="btn btn-outline-secondary mt-2" target="_blank" rel="noopener"
-               href="https://www.google.com/maps/search/?api=1&query=Via+Giuseppe+Meda+36A+Milano"
+               href="https://www.google.com/maps/search/?api=1&query=CasaMia+Tra+Navigli+e+Universit%C3%A0,+Via+Giuseppe+Meda+36A,+20141+Milano"
                data-i18n="location.open">Open in Google Maps</a>
           </div>
 
           <div class="col-12 col-lg-7">
             <div class="map-frame ratio ratio-4x3">
               <iframe
-                title="Map showing the position of CasaMia in Via Giuseppe Meda 36A, Milan"
-                src="https://www.google.com/maps?q=Via+Giuseppe+Meda+36A,+20141+Milano&output=embed"
+                id="map-frame"
+                data-src="https://www.google.com/maps?q=CasaMia+Tra+Navigli+e+Universit%C3%A0,+Via+Giuseppe+Meda+36A,+20141+Milano&output=embed"
+                title="Map showing CasaMia, Via Giuseppe Meda 36A, Milan"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen></iframe>
-            </div>
+                 allowfullscreen
+                 hidden>
+            </iframe>
           </div>
 
         </div>

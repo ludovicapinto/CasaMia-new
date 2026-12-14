@@ -100,6 +100,7 @@ const translations = {
     "photo.bedroom1": "Prima camera",
     "photo.bedroom2": "Seconda camera",
     "photo.bathroom": "Bagno",
+    "concept.eyebrow": "La tua casa a Milano", 
      "concept.title1": "Un piccolo rifugio,",
     "concept.title2": "tutto per te.",
     "concept.p1": "CasaMia non è una camera d'albergo e non è un appartamento condiviso. È una casa intera che è tua per tutto il tempo del soggiorno: le tue chiavi, la tua cucina, il tuo balcone sulla città.",
