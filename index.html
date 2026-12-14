@@ -70,7 +70,7 @@
           </div>
 
           <div class="col-12 col-lg-6">
-                    <div id="photoCarousel" class="carousel slide hero-carousel" data-bs-ride="false" aria-label="Photos of the apartment">
+                    <div id="photoCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="3000"  aria-label="Photos of the apartment">
               <div class="carousel-indicators">
                 <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Photo 1"></button>
                 <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="1" aria-label="Photo 2"></button>
@@ -81,31 +81,68 @@
               </div>
 
               <div class="carousel-inner">
-                <div class="carousel-item active">
-                  <div class="photo-placeholder photo-1" role="img" aria-label="Living area"></div>
-                  <div class="carousel-caption"><p class="mb-0" data-i18n="photo.living">Living area</p></div>
-                </div>
-                <div class="carousel-item">
-                  <div class="photo-placeholder photo-2" role="img" aria-label="Kitchen"></div>
-                  <div class="carousel-caption"><p class="mb-0" data-i18n="photo.kitchen">Kitchen</p></div>
-                </div>
-                <div class="carousel-item">
-                  <div class="photo-placeholder photo-3" role="img" aria-label="First bedroom"></div>
-                  <div class="carousel-caption"><p class="mb-0" data-i18n="photo.bedroom1">First bedroom</p></div>
-                </div>
-                <div class="carousel-item">
-                  <div class="photo-placeholder photo-5" role="img" aria-label="Second bedroom"></div>
-                  <div class="carousel-caption"><p class="mb-0" data-i18n="photo.bedroom2">Second bedroom</p></div>
-                </div>
-                <div class="carousel-item">
-                  <div class="photo-placeholder photo-6" role="img" aria-label="Bathroom"></div>
-                  <div class="carousel-caption"><p class="mb-0" data-i18n="photo.bathroom">Bathroom</p></div>
-                </div>
-                <div class="carousel-item">
-                  <div class="photo-placeholder photo-4" role="img" aria-label="Balcony"></div>
-                  <div class="carousel-caption"><p class="mb-0" data-i18n="photo.balcony">Balcony</p></div>
-                </div>
-              </div>
+
+  <div class="carousel-item active">
+    <img
+      src="imgs/living_2.jpg"
+      class="d-block w-100"
+      alt="Living and dining area with sofa, table and TV at CasaMia">
+    <div class="carousel-caption">
+      <p class="mb-0" data-i18n="photo.living">Living area</p>
+    </div>
+  </div>
+
+  <div class="carousel-item">
+    <img
+      src="imgs/kitchen_1.jpg"
+      class="d-block w-100"
+      alt="Fully equipped kitchen with dining table and natural light at CasaMia">
+    <div class="carousel-caption">
+      <p class="mb-0" data-i18n="photo.kitchen">Kitchen</p>
+    </div>
+  </div>
+
+  <div class="carousel-item">
+    <img
+      src="imgs/room1_2.jpg"
+      class="d-block w-100"
+      alt="Bright first bedroom with double bed and natural light at CasaMia">
+    <div class="carousel-caption">
+      <p class="mb-0" data-i18n="photo.bedroom1">First bedroom</p>
+    </div>
+  </div>
+
+  <div class="carousel-item">
+    <img
+      src="imgs/room2_2.jpg"
+      class="d-block w-100"
+      alt="Second bedroom with bed, desk and blue accent wall at CasaMia">
+    <div class="carousel-caption">
+      <p class="mb-0" data-i18n="photo.bedroom2">Second bedroom</p>
+    </div>
+  </div>
+
+  <div class="carousel-item">
+    <img
+      src="imgs/bathroom_1.jpg"
+      class="d-block w-100"
+      alt="Bright bathroom with shower, bidet and illuminated mirror at CasaMia">
+    <div class="carousel-caption">
+      <p class="mb-0" data-i18n="photo.bathroom">Bathroom</p>
+    </div>
+  </div>
+
+  <div class="carousel-item">
+    <img
+      src="imgs/balcony_1.jpg"
+      class="d-block w-100"
+      alt="Private balcony with table and seating overlooking Milan at CasaMia">
+    <div class="carousel-caption">
+      <p class="mb-0" data-i18n="photo.balcony">Balcony</p>
+    </div>
+  </div>
+
+</div>
 
               <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -140,7 +177,11 @@
 
           <div class="col-12 col-lg-6">
             <!-- Placeholder: replace with <img src="imgs/....jpg" class="rounded-photo w-100" alt="..."> -->
-            <div class="photo-placeholder rounded-photo photo-3" role="img" aria-label="Photo of the apartment (to be added)"></div>
+            <img
+                src="imgs/living_6.jpg"
+                alt="Cozy detail of the living area at CasaMia apartment in Milan"
+                class="rounded-photo w-100"
+                loading="lazy">
           </div>
 
         </div>
@@ -244,28 +285,60 @@
         <div id="gallery-grid" class="row row-cols-2 row-cols-lg-4 g-3 mt-3" data-filter="all">
           <!-- Placeholders: replace each photo-placeholder div with <img src="imgs/....jpg" class="w-100" alt="..."> -->
           <div class="col" data-category="living">
-            <figure class="gallery-tile"><div class="photo-placeholder photo-1" role="img" aria-label="Living area"></div><figcaption data-i18n="photo.living">Living area</figcaption></figure>
-          </div>
-          <div class="col" data-category="living">
-            <figure class="gallery-tile"><div class="photo-placeholder photo-2" role="img" aria-label="Living area"></div><figcaption data-i18n="photo.living">Living area</figcaption></figure>
+            <figure class="gallery-tile">
+                <img
+                    src="imgs/living_2.jpg"
+                    alt="Living and dining area with sofa, table and TV at CasaMia"
+                    class="w-100 rounded-photo"
+                    loading="lazy">
+                <figcaption data-i18n="photo.living">Living area</figcaption></figure>
           </div>
           <div class="col" data-category="kitchen">
-            <figure class="gallery-tile"><div class="photo-placeholder photo-3" role="img" aria-label="Kitchen"></div><figcaption data-i18n="photo.kitchen">Kitchen</figcaption></figure>
-          </div>
-          <div class="col" data-category="kitchen">
-            <figure class="gallery-tile"><div class="photo-placeholder photo-4" role="img" aria-label="Kitchen"></div><figcaption data-i18n="photo.kitchen">Kitchen</figcaption></figure>
+            <figure class="gallery-tile">
+              <img
+                src="imgs/kitchen_1.jpg"
+                alt="Fully equipped kitchen with dining table and natural light at CasaMia"
+                class="w-100 rounded-photo"
+                loading="lazy">  
+                <figcaption data-i18n="photo.kitchen">Kitchen</figcaption></figure>
           </div>
           <div class="col" data-category="bedrooms">
-            <figure class="gallery-tile"><div class="photo-placeholder photo-1" role="img" aria-label="Bedroom"></div><figcaption data-i18n="photo.bedroom">Bedroom</figcaption></figure>
-          </div>
-          <div class="col" data-category="bedrooms">
-            <figure class="gallery-tile"><div class="photo-placeholder photo-2" role="img" aria-label="Bedroom"></div><figcaption data-i18n="photo.bedroom">Bedroom</figcaption></figure>
-          </div>
+            <figure class="gallery-tile">
+         <img
+            src="imgs/room1_2.jpg"
+            alt="Bright first bedroom with double bed and natural light at CasaMia"
+            class="w-100 rounded-photo"
+            loading="lazy">
+            <figcaption data-i18n="photo.bedroom1">First bedroom</figcaption>
+            </figure>
+        </div>
+        <div class="col" data-category="bedrooms">
+            <figure class="gallery-tile">
+        <img
+            src="imgs/room2_2.jpg"
+            alt="Second bedroom with bed, desk and blue accent wall at CasaMia"
+            class="w-100 rounded-photo"
+            loading="lazy">
+             <figcaption data-i18n="photo.bedroom2">Second bedroom</figcaption>
+            </figure>
+        </div>
           <div class="col" data-category="bathroom">
-            <figure class="gallery-tile"><div class="photo-placeholder photo-3" role="img" aria-label="Bathroom"></div><figcaption data-i18n="gallery.bathroom">Bathroom</figcaption></figure>
+            <figure class="gallery-tile">
+               <img
+                    src="imgs/bathroom_1.jpg"
+                    alt="Bright bathroom with shower, bidet and illuminated mirror at CasaMia"
+                    class="w-100 rounded-photo"
+                    loading="lazy"> 
+                <figcaption data-i18n="gallery.bathroom">Bathroom</figcaption></figure>
           </div>
           <div class="col" data-category="balcony">
-            <figure class="gallery-tile"><div class="photo-placeholder photo-4" role="img" aria-label="Balcony"></div><figcaption data-i18n="photo.balcony">Balcony</figcaption></figure>
+            <figure class="gallery-tile">
+                <img
+                    src="imgs/balcony_1.jpg"
+                    alt="Private balcony with table and seating overlooking Milan at CasaMia"
+                    class="w-100 rounded-photo"
+                    loading="lazy">
+                <figcaption data-i18n="photo.balcony">Balcony</figcaption></figure>
           </div>
         </div>
       </div>

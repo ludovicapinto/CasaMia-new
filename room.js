@@ -24,7 +24,8 @@ const ROOM_ORDER = ["living", "kitchen", "bedroom1", "bedroom2", "bathroom", "ba
 
 const ROOMS = {
   living: {
-    photos: 4,
+    photos: 8,
+    photoPrefix: "living",
     en: {
       name: "Living area",
       lead: "Sofa and flat-screen TV, for slow evenings in.",
@@ -39,7 +40,8 @@ const ROOMS = {
     }
   },
   kitchen: {
-    photos: 4,
+    photos: 6,
+    photoPrefix: "kitchen",
     en: {
       name: "Kitchen",
       lead: "Fully equipped, ready for a real breakfast or a home-cooked dinner.",
@@ -55,6 +57,7 @@ const ROOMS = {
   },
   bedroom1: {
     photos: 4,
+    photoPrefix: "room1",
     en: {
       name: "First bedroom",
       lead: "Spacious and bright, with every modern comfort.",
@@ -70,6 +73,7 @@ const ROOMS = {
   },
   bedroom2: {
     photos: 4,
+    photoPrefix: "room2",
     en: {
       name: "Second bedroom",
       lead: "A second bedroom, so the apartment sleeps four.",
@@ -84,7 +88,8 @@ const ROOMS = {
     }
   },
   bathroom: {
-    photos: 3,
+    photos: 4,
+    photoPrefix: "bathroom",
     en: {
       name: "Bathroom",
       lead: "Private, with everything you need.",
@@ -99,7 +104,8 @@ const ROOMS = {
     }
   },
   balcony: {
-    photos: 3,
+    photos: 2,
+    photoPrefix: "balcony",
     en: {
       name: "Balcony",
       lead: "A balcony overlooking the city.",
@@ -141,10 +147,13 @@ function buildCarousel() {
 
     const item = document.createElement("div");
     item.className = "carousel-item" + (i === 0 ? " active" : "");
-    const photo = document.createElement("div");
-    photo.className = "photo-placeholder photo-" + ((i % 6) + 1);
-    photo.setAttribute("role", "img");
-    item.appendChild(photo);
+    const photo = document.createElement("img");
+    photo.src = "imgs/" + room.photoPrefix + "_" + (i + 1) + ".jpg";
+    photo.alt = room.en.name + " at CasaMia";
+    photo.className = "d-block w-100 rounded-photo";
+    photo.loading = "lazy";
+
+item.appendChild(photo);
     slides.appendChild(item);
   }
 }
