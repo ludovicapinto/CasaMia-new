@@ -359,8 +359,20 @@
                  allowfullscreen
                  hidden>
             </iframe>
-          </div>
+            <div id="map-consent" class="map-consent">
+            <p data-i18n="ck.map.text">
+            The map is provided by Google Maps, which may set cookies.
+            Accept to see it here, or open it directly in Google Maps.
+            </p>
 
+            <button
+             type="button"
+            id="map-load"
+            class="btn btn-outline-secondary"
+             data-i18n="ck.map.load">
+             Accept and load the map
+            </button>
+            </div>
         </div>
       </div>
     </section>
@@ -440,7 +452,9 @@
 </div>
 
   <!-- Bootstrap 5 scripts and our own script -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script src="cookies.js"></script>
+
 </body>
 </html>
