@@ -831,3 +831,13 @@ h1, h2, h3 {
     padding-bottom: 4.5rem;
   }
 }
+/* ---------- Booking: message shown after sending ---------- */
+.reply-note {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--pale-blue);
+  color: var(--secondary);
+  border-left: 0.25rem solid var(--secondary);
+  border-radius: 0.5rem;
+  font-weight: 600;
+}

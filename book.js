@@ -20,7 +20,9 @@ Object.assign(translations.en, {
   "bk.optional": "(optional)",
   "bk.preview": "Your message",
   "bk.send": "Continue on WhatsApp",
-  "bk.sendnote": "This opens WhatsApp with your message ready to send. Nothing is sent until you press send there.",
+  "bk.mail": "Send by email instead",
+  "bk.sendnote": "This opens WhatsApp or your email app with the message ready to send. Nothing is sent until you press send there.",
+  "bk.reply": "We will process your request as soon as possible to offer you the best rate on the market.",
   "bk.how.title": "How it works",
   "bk.how1": "Message us with your dates and number of guests.",
   "bk.how2": "We confirm availability and answer your questions.",
@@ -51,7 +53,9 @@ Object.assign(translations.it, {
   "bk.optional": "(facoltativo)",
   "bk.preview": "Il tuo messaggio",
   "bk.send": "Continua su WhatsApp",
-  "bk.sendnote": "Si apre WhatsApp con il messaggio pronto da inviare. Non viene inviato nulla finché non premi invio lì.",
+  "bk.mail": "Invia invece per email",
+  "bk.sendnote": "Si apre WhatsApp o la tua app di posta con il messaggio pronto da inviare. Non viene inviato nulla finché non premi invio lì.",
+  "bk.reply": "Elaboreremo la tua richiesta il prima possibile per offrirti la migliore tariffa del mercato.",
   "bk.how.title": "Come funziona",
   "bk.how1": "Scrivici le tue date e il numero di ospiti.",
   "bk.how2": "Ti confermiamo la disponibilità e rispondiamo alle tue domande.",
@@ -68,11 +72,13 @@ const bookingTexts = {
   en: {
     namePlaceholder: "Name and surname",
     notePlaceholder: "For example: arriving by car, a late check-in, a question about the apartment",
+    mailSubject: "Availability request – CasaMia",
     locale: "en-GB"
   },
   it: {
     namePlaceholder: "Nome e cognome",
     notePlaceholder: "Per esempio: arrivo in auto, check-in tardivo, una domanda sull'appartamento",
+    mailSubject: "Richiesta di disponibilità – CasaMia",
     locale: "it-IT"
   }
 };
@@ -132,7 +138,16 @@ function updateBooking() {
   document.getElementById("wa-preview").textContent = msg;
   document.getElementById("wa-send").href =
     "https://wa.me/393925213921?text=" + encodeURIComponent(msg);
+    document.getElementById("mail-send").href =
+  "mailto:info@casamianavigli.it" +
+  "?subject=" + encodeURIComponent(bookingTexts[lang].mailSubject) +
+  "&body=" + encodeURIComponent(msg);
 }
+["wa-send", "mail-send"].forEach(function (id) {
+  document.getElementById(id).addEventListener("click", function () {
+    document.getElementById("reply-note").hidden = false;
+  });
+});
 
 // Arrival cannot be in the past
 const today = new Date();
