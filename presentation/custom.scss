@@ -1,0 +1,152 @@
+/*-- scss:defaults --*/
+
+/* Same fonts as the website: Fraunces (titles) and Manrope (text) */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Manrope:wght@400;600;700&display=swap');
+
+$body-bg: #F1EFEA;
+$body-color: #17263A;
+$link-color: #1E3A5F;
+
+$presentation-heading-color: #1E3A5F;
+$presentation-heading-font: "Fraunces", Georgia, serif;
+$presentation-heading-text-transform: none;
+
+$font-family-sans-serif: "Manrope", "Helvetica Neue", Arial, sans-serif;
+
+$presentation-font-size-root: 36px;
+
+
+/*-- scss:rules --*/
+
+/* Small uppercase label above a title, like the .eyebrow of the website */
+.reveal .eyebrow {
+  margin: 0 0 0.2em;
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #386594;
+}
+
+/* Rounded cards, like .feature-card */
+.reveal .tile {
+  background: #FAF9F6;
+  border: 1px solid #DDE7F1;
+  border-radius: 1.2em;
+  padding: 0.7em 1em;
+}
+
+.reveal .tile .tile-title {
+  margin: 0 0 0.3em;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15em;
+  color: #1E3A5F;
+}
+
+.reveal .tile ul {
+  margin-bottom: 0;
+}
+
+/* Colour swatches */
+.reveal .sw {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border: 1px solid #8892a0;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  margin-right: 0.4em;
+}
+
+/* Pill buttons */
+.reveal .cta {
+  display: inline-block;
+  padding: 0.3em 1em;
+  background: #A63A48;
+  color: #F1EFEA;
+  border-radius: 2em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.6em;
+}
+
+.reveal .pill {
+  display: inline-block;
+  padding: 0.25em 0.9em;
+  border: 2px solid #1E3A5F;
+  color: #1E3A5F;
+  border-radius: 2em;
+  font-weight: 700;
+  font-size: 0.6em;
+}
+
+/* Dark section slides */
+.reveal .slides section.has-dark-background h1,
+.reveal .slides section.has-dark-background h2,
+.reveal .slides section.has-dark-background p {
+  color: #F1EFEA;
+}
+
+/* Italic part of a title */
+.reveal h1 em,
+.reveal h2 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Tables */
+.reveal table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.reveal table th {
+  background: #1E3A5F;
+  color: #F1EFEA;
+  border: 0;
+}
+
+.reveal table th:first-child {
+  border-top-left-radius: 0.6em;
+}
+
+.reveal table th:last-child {
+  border-top-right-radius: 0.6em;
+}
+
+/* Code blocks */
+.reveal pre {
+  border-radius: 0.8em;
+  box-shadow: none;
+  border: 1px solid #DDE7F1;
+}
+
+.reveal code {
+  font-size: 0.85em;
+}
+
+/* Screenshots */
+.reveal img {
+  border-radius: 1em;
+}
+
+.reveal .logo img,
+.reveal img.slide-logo {
+  border-radius: 0;
+}
+/* Explanatory text: same size and font as normal slides */
+.reveal .slide-note {
+  font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  font-size: 36px;
+  line-height: 1.35;
+  font-weight: 400;
+}
+.reveal .slide-logo {
+  max-height: 90px !important;
+  max-width: 180px !important;
+}
+/* Hide the logo on the title slide only */
+.reveal:has(#title-slide.present) .slide-logo {
+  display: none !important;
+}

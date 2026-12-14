@@ -1,0 +1,441 @@
+---
+title: "CasaMia – *Tra Navigli e Università*"
+subtitle: "Refactoring of a real apartment website to generate direct bookings"
+author: "Ludovica Pinto"
+date: "17 December 2026"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    transition: fade
+    logo: img/logo.png
+    title-slide-attributes:
+      data-background-image: img/title-bg.svg
+      data-background-size: cover
+    width: 1280
+    height: 720
+    margin: 0.06
+    embed-resources: true
+---
+
+## The project
+
+<p class="eyebrow">The client</p>
+
+**CasaMia** is a real apartment in Milan: Via Giuseppe Meda 36A, between the **Navigli** canals and the **universities** (Bocconi, IULM, NABA).
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.tile}
+
+<p class="tile-title">The old website</p>
+
+- White and impersonal
+- Scattered information
+- No clear way to book
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.tile}
+
+<p class="tile-title">My goal</p>
+
+- A modern, warm, minimal site
+- **Direct bookings** via WhatsApp or e-mail
+- Responsive on every device
+
+:::
+
+:::
+
+:::
+
+::: {.notes}
+Introduce the client: it is a real apartment. Today most bookings come through Booking and Airbnb, which put a platform and a commission between host and guest. The brief was to redesign the whole website, not to make a mock-up.
+:::
+
+
+## Audience and tone
+
+<p class="eyebrow">Our audience</p>
+
+::: {.columns}
+
+::: {.column width="33%"}
+
+::: {.tile}
+
+<p class="tile-title">Parents</p>
+
+Visiting students in Milan: comfort, space and clear information.
+
+:::
+
+:::
+
+::: {.column width="33%"}
+
+::: {.tile}
+
+<p class="tile-title">Tourists</p>
+
+Interested in the Navigli area, transport connections and the comforts of a real apartment.
+
+:::
+
+:::
+
+::: {.column width="33%"}
+
+::: {.tile}
+
+<p class="tile-title">Workers</p>
+
+Looking for Wi-Fi, quiet spaces and a comfortable place for longer stays.
+
+:::
+
+:::
+
+:::
+
+Tone of voice: first person plural, warm and direct.  
+
+*"Ready to stay? Just write to us. Tell us your dates and we will reply personally."*
+
+::: {.notes}
+The audience is not shown on the site as a section: owners need to know their audience, visitors do not. Instead a concept section says "Your home in Milan".
+:::
+
+
+## Requirements and how I met them {.smaller}
+
+| Requirement | What I did |
+|---|---|
+| Bootstrap 5 | Navbar, grid, carousel, accordion, forms, utilities |
+| Responsive | rem / % / clamp, Flexbox and Grid, media queries; tested at 375, 768, 1280 px |
+| Booking CTA on every page | Navbar button, CTA panel, mobile bar |
+| Limited palette | 3 colours, red only for the CTA |
+| Many small real commits | One commit per finished step |
+| README, Reveal.js deck, GitHub Pages | Documentation, this presentation (.qmd and .html), public link |
+
+::: {.notes}
+Go through the table quickly: every row of the brief has a concrete answer in the project.
+:::
+
+
+# Strategy and *design* {background-color="#1E3A5F" background-image="img/section-bg.svg" background-size="cover"}
+
+
+## Structure: landing + secondary pages {.smaller}
+
+<p class="eyebrow">Hub and spoke</p>
+
+```{.text}
+index.html        landing: previews every section
+├── about.html        who we are, values, neighbourhood
+├── services.html     six rooms + FAQ
+│   └── room.html     ONE template: room.html?room=kitchen
+├── reviews.html      guest reviews
+├── book.html         form → WhatsApp / e-mail
+└── cookies.html      cookie policy
+```
+
+<p class="slide-note">The landing gives the overview; each preview opens a full page. Risk: repeated content, so previews stay short.</p>
+
+::: {.notes}
+It was a deliberate choice. Advantage: quick overview and depth on demand. Rooms use one template read from the address with URLSearchParams, instead of six duplicated pages.
+:::
+
+
+## Design system
+
+<p class="eyebrow">Colours and type</p>
+
+::: {.columns}
+
+::: {.column width="55%"}
+
+<span class="sw" style="background:#A63A48"></span>**#A63A48** accent: only the CTA  
+<span class="sw" style="background:#1E3A5F"></span>**#1E3A5F** structure and titles  
+<span class="sw" style="background:#F1EFEA"></span>**#F1EFEA** space and background  
+<span class="sw" style="background:#386594"></span>**#386594** logo blue (details)
+
+<br>
+
+<span class="cta">Ask us on WhatsApp</span> <span class="pill">Check availability</span>
+
+:::
+
+::: {.column width="45%"}
+
+::: {.tile}
+
+**Fraunces** for titles  
+**Manrope** for text
+
+Contrast (WCAG): light on accent **5.5:1**, ink on light **13.3:1**. Minimum required: 4.5:1.
+
+:::
+
+:::
+
+:::
+
+::: {.notes}
+Colours come from the logo. Red is used only for booking buttons so the call to action is the only warm element. This presentation uses the same palette, fonts, rounded cards and pill buttons as the website.
+:::
+
+
+## Code: design tokens {.smaller}
+
+```{.css code-line-numbers="2-5|7-8"}
+:root {
+  --accent: #A63A48;      /* CTA only */
+  --secondary: #1E3A5F;   /* structure, titles */
+  --light: #F1EFEA;       /* background */
+  --pale-blue: #DDE7F1;   /* soft sections, borders */
+}
+
+.btn-accent { background: var(--accent); }
+.section-dark { background: var(--secondary); }
+```
+
+<p class="slide-note">Change one value in <code>:root</code> and the whole website changes.</p>
+
+::: {.notes}
+CSS custom properties keep the palette in one place. If the professor asks to change the red of the buttons, this is where to do it.
+:::
+
+
+## The landing page
+
+::: {.columns}
+
+::: {.column width="68%"}
+
+![](img/landing.png){fig-alt="Screenshot of the home page on desktop"}
+
+:::
+
+::: {.column width="32%"}
+
+![](img/mobile.png){fig-alt="Screenshot of the home page on a phone"}
+
+:::
+
+:::
+
+::: {.notes}
+Live demo opportunity: hero with carousel, concept section, gallery with filters, reviews, map, final call to action. Show the phone view too.
+:::
+
+
+# How it *works* {background-color="#1E3A5F" background-image="img/section-bg.svg" background-size="cover"}
+
+
+## Two languages, one dictionary
+
+```{.html}
+<a class="nav-link" href="about.html" data-i18n="nav.about">About us</a>
+```
+
+```{.js code-line-numbers="2-3|6-9"}
+const translations = {
+  en: { "nav.about": "About us" },
+  it: { "nav.about": "Chi siamo" }
+};
+
+function setLanguage(lang) {
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    el.textContent = translations[lang][el.getAttribute("data-i18n")];
+  });
+}
+```
+
+The choice is saved in `localStorage`. *"Tra Navigli e Università"* is a brand name and is never translated.
+
+::: {.notes}
+Every text has a key. A dictionary holds English and Italian. The function replaces the text of all elements with that attribute, updates html lang, the WhatsApp links and the button. The English text in the HTML is a fallback if JavaScript fails.
+:::
+
+
+## Booking without a server
+
+::: {.columns}
+
+::: {.column width="45%"}
+
+1. The visitor fills in dates and guests
+2. JavaScript writes the message
+3. A button opens **WhatsApp** or the **e-mail app**
+4. A note confirms: *we will process your request as soon as possible*
+
+:::
+
+::: {.column width="55%"}
+
+```{.js}
+"https://wa.me/393925213921?text="
+  + encodeURIComponent(msg);
+
+"mailto:info@casamianavigli.it"
+  + "?subject=" + encodeURIComponent(subject)
+  + "&body=" + encodeURIComponent(msg);
+```
+
+:::
+
+:::
+
+**No price on the site**: prices change, so the CTA is <span class="cta">Check availability</span>
+
+::: {.notes}
+The site is static: nothing is stored and nothing is sent by the site. The visitor sends the message from their own app. Limits: mailto does not work for everybody; a form service would send real e-mails.
+:::
+
+
+## Responsive design: tested and fixed {.smaller}
+
+| Problem found at 375 px | Fix |
+|---|---|
+| Logo 144 px, header 171 px tall | Logo 4 rem (phone) / 5 rem (tablet): header 91 / 107 px |
+| Sideways scroll of 12 px | Smaller gutter below 992 px |
+| E-mail in the footer overflowed | `overflow-wrap: anywhere` |
+
+```{.css}
+@media (max-width: 767.98px) { .brand-logo { height: 4rem; } }
+```
+
+<p class="slide-note">Breakpoints: <strong>md 768 px</strong>, <strong>lg 992 px</strong>. Mobile first.</p>
+
+::: {.notes}
+I measured the pages in Chrome DevTools at 375, 768 and 1280 px and found these problems. After the fixes there is no horizontal scroll.
+:::
+
+
+## Privacy: cookies
+
+<p class="eyebrow">Consent before third parties</p>
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.tile}
+
+<p class="tile-title">Stored</p>
+
+**language** and **cookie choice**, only in the visitor's browser
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.tile}
+
+<p class="tile-title">Google Maps</p>
+
+loads **only after consent**; the iframe has `data-src`, not `src`
+
+:::
+
+:::
+
+:::
+
+<span class="pill">Accept</span> <span class="pill">Reject</span> same weight · "Cookie settings" in the footer · policy page
+
+::: {.notes}
+Honest limit: fonts and Bootstrap come from external servers; self-hosting them would be a next step.
+:::
+
+
+# Refactoring and *process* {background-color="#1E3A5F" background-image="img/section-bg.svg" background-size="cover"}
+
+
+## Before and after {.smaller}
+
+| | Before | After |
+|---|---|---|
+| Identity | White, generic | Palette from the logo, Fraunces + Manrope |
+| Navigation | 5 loose pages | Landing hub + clear pages |
+| Booking | Only on Booking / Airbnb | CTA everywhere, guided form |
+| Mobile | Not designed | Responsive, tested |
+| Code | — | HTML / CSS / JS separated, one dictionary, one room template |
+| Trust | — | Real photos and reviews, legal codes, correct map |
+
+
+## Tech stack {.smaller}
+
+| Tool | Role |
+|---|---|
+| HTML5 · CSS3 · JavaScript | Structure, style, behaviour |
+| Bootstrap 5.3 | Grid, navbar, carousel, accordion, forms |
+| Google Fonts | Fraunces + Manrope |
+| Git · GitHub · GitHub Pages | Real commits, public repository, hosting |
+| Quarto + Reveal.js | This presentation |
+
+
+## Git: real, small commits
+
+![](img/git-log.png){fig-alt="Terminal output of git log --oneline" fig-align="center" width="80%"}
+
+Public repository, **one commit per finished step**, published with **GitHub Pages**.
+
+::: {.notes}
+Show git log --oneline or the commits page on GitHub. The history is real: nothing back-dated.
+:::
+
+
+## Limits and roadmap
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.tile}
+
+<p class="tile-title">Limits</p>
+
+- Static site: no real availability check
+- `mailto:` depends on the mail app
+- Accessibility partly implemented
+- External fonts and Bootstrap
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.tile}
+
+<p class="tile-title">Next steps</p>
+
+- Availability calendar synced with Airbnb / Booking
+- Form service sending real e-mails
+- Self-hosted fonts
+- Analytics with consent, SEO data
+
+:::
+
+:::
+
+:::
+
+
+## Thank you {background-color="#1E3A5F" background-image="img/section-bg.svg" background-size="cover"}
+
+**Live site:** ludovicapinto.github.io/ludovicapinto.github.io-refactory-CasaMia  
+
+**Repository:** github.com/ludovicapinto/ludovicapinto.github.io-refactory-CasaMia
+
